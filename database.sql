@@ -1,0 +1,19 @@
+CREATE DATABASE IF NOT EXISTS webkreatif CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE webkreatif;
+CREATE TABLE IF NOT EXISTS inquiries(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ name VARCHAR(120) NOT NULL,
+ email VARCHAR(120) NOT NULL,
+ phone VARCHAR(30) NOT NULL,
+ service VARCHAR(100) NOT NULL,
+ budget VARCHAR(50) DEFAULT '',
+ message TEXT NOT NULL,
+ status VARCHAR(30) DEFAULT 'Baru',
+ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS admins(
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ username VARCHAR(50) UNIQUE NOT NULL,
+ password VARCHAR(255) NOT NULL
+);
+-- Login admin default dibuat melalui langkah pada README (password hash aman).

@@ -1,0 +1,1 @@
+<?php require 'config.php';unset($_SESSION['wk_admin']);header('Location: index.php');exit;
